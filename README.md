@@ -1,149 +1,167 @@
-![ecommerce-microservices](https://socialify.git.ci/hoangtien2k3/ecommerce-microservices/image?description=1&descriptionEditable=%E2%9A%A1%EF%B8%8F%20Microservice%20Architecture%20with%20Spring%20Boot&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fi.ibb.co%2FN366vtQ%2Fhoangtien2k3.png&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
+# 🛍️ Hệ Thống Thương Mại Điện Tử - Kiến Trúc Microservices
 
-# 🛍️ Ecommerce-Microservice
+Hệ thống backend cung cấp RESTful API cho ứng dụng web hoặc di động, được xây dựng theo kiến trúc Microservices với Spring Boot.
 
-Backend system provides restful API for web or mobile.
+---
 
-[![CircleCI](https://circleci.com/gh/piomin/sample-spring-microservices-new.svg?style=svg)](https://sonarcloud.io/project/issues?resolved=false&id=hoangtien2k3_ecommerce-microservices)
+## 📖 Giới Thiệu
 
-[![SonarCloud](https://sonarcloud.io/images/project_badges/sonarcloud-black.svg)](https://sonarcloud.io/project/configuration?id=hoangtien2k3_ecommerce-microservices)
+Đây là thành phần backend của dự án `ecommerce-microservices`. Backend được viết bằng Java, chịu trách nhiệm xử lý logic nghiệp vụ phía server và quản lý dữ liệu cho toàn bộ hệ thống thương mại điện tử.
 
-## Introduction
+---
 
-Welcome to the backend component of `ecommerce-microservice`. This Java/Kotlin backend is designed to handle the
-server-side logic and data processing for my application.
+## ✅ Yêu Cầu Hệ Thống
 
-## Prerequisites
+Trước khi bắt đầu, hãy đảm bảo môi trường của bạn đáp ứng các yêu cầu sau:
 
-Before you begin, ensure you have met the following requirements:
+- **Java Development Kit (JDK) 17** trở lên
+- **Maven** hoặc **Gradle** (công cụ build)
+- **Cơ sở dữ liệu**: MySQL, PostgreSQL, MongoDB... đã được cài đặt và cấu hình
+- **Liquibase** để quản lý migration database
+- **Docker** để build và chạy container
+- **Kafka + Zookeeper** để xử lý message queue
+- **Keycloak** để xác thực và phân quyền
+- **Redis** để caching
+- **Elasticsearch** để tìm kiếm
+- **MinIO** để lưu trữ file
 
-- Java Development Kit `(JDK) 17` or higher installed.
-- Build tool (e.g., `Maven` or `Gradle`) installed.
-- Database system (e.g., `MySQL`, `PostgreSQL`, `MongoDB`...vv) set up and configured.
-- Liquibase Migration Database `MySql`
-- Reactive Programming with WebFlux Reactor Spring Boot.
-- Hibernate, JPA, WebFlux
-- Docker build
-- Restfull API
-- PostMan Testing API and Client.
-- Send message and receiver using Kafka server, Zookeeper, Broker.
+---
 
-## Features
+## 🚀 Tính Năng Nổi Bật
 
-- ✅ Using `Microservices` as a high level architecture
+- ✅ Kiến trúc **Microservices** với Spring Boot
+- ✅ **API Gateway** điều phối toàn bộ request
+- ✅ **Service Discovery** với Eureka
+- ✅ **Xác thực & Phân quyền** với Keycloak (OAuth2 / JWT)
+- ✅ **Message Queue** với Apache Kafka
+- ✅ **Tìm kiếm** với Elasticsearch
+- ✅ **Lưu trữ file** với MinIO
+- ✅ **Caching** với Redis
+- ✅ **Reactive Programming** với WebFlux / Reactor
+- ✅ **Migration Database** với Liquibase
+- ✅ **Tài liệu API** với Swagger / OpenAPI
+- ✅ **Containerization** với Docker & Docker Compose
 
-## Getting Started
+---
 
-Follow these steps to set up and run the backend:
+## 🏗️ Các Microservice
 
-1. Clone the repository:
+| Service | Mô tả |
+|---|---|
+| `api-gateway` | Cổng vào duy nhất, điều phối toàn bộ request |
+| `discovery-service` | Service discovery với Eureka |
+| `auth-service` | Xác thực người dùng |
+| `product-service` | Quản lý sản phẩm và danh mục |
+| `order-service` | Quản lý đơn hàng và giỏ hàng |
+| `payment-service` | Xử lý thanh toán |
+| `inventory-service` | Quản lý tồn kho |
+| `shipping-service` | Quản lý vận chuyển |
+| `notification-service` | Gửi thông báo và email |
+| `media-service` | Quản lý file và hình ảnh |
+| `rating-service` | Đánh giá sản phẩm |
+| `promotion-service` | Quản lý khuyến mãi |
+| `tax-service` | Quản lý thuế |
+| `search-service` | Tìm kiếm sản phẩm với Elasticsearch |
+| `favourite-service` | Danh sách yêu thích |
+
+---
+
+## 🛠️ Công Nghệ Sử Dụng
+
+- **Ngôn ngữ**: Java 17
+- **Framework**: Spring Boot, Spring Cloud, Spring WebFlux
+- **Bảo mật**: Keycloak, OAuth2, JWT
+- **Cơ sở dữ liệu**: PostgreSQL
+- **Cache**: Redis
+- **Message Broker**: Apache Kafka, Zookeeper
+- **Tìm kiếm**: Elasticsearch, Kibana
+- **Lưu trữ file**: MinIO
+- **Migration**: Liquibase
+- **Tài liệu API**: Swagger / OpenAPI
+- **Build tool**: Maven
+- **Container**: Docker, Docker Compose
+- **API Testing**: Postman
+
+---
+
+## ⚙️ Hướng Dẫn Cài Đặt
+
+### 1. Clone repository
 
 ```bash
-   git clone https://github.com/hoangtien2k3/ecommerce-microservices.git
+git clone https://github.com/LuuLyCong/Ban_Hang.git
+cd Ban_Hang
 ```
 
-#### 1. Navigate to the project directory:
+### 2. Cấu hình biến môi trường
+
+Sao chép file `.env.example` thành `.env` và điền các thông tin cần thiết:
 
 ```bash
-  cd project-name-backend
+cp .env.example .env
 ```
 
-#### 2. Build the project:
+Chỉnh sửa các giá trị trong `.env` theo môi trường của bạn (database, Keycloak, Redis, Kafka...).
+
+### 3. Khởi động toàn bộ hệ thống với Docker Compose
 
 ```bash
-  # Using Maven
-  mvn clean install
-  
-  # Using Gradle
-  gradle build
+docker-compose up -d
 ```
 
-#### 3. Configure the database:
+Lệnh này sẽ khởi động tất cả các service bao gồm: PostgreSQL, Keycloak, Kafka, Zookeeper, Redis, Elasticsearch, MinIO và các microservice.
 
-- Update `application.properties` or `application.yml` with your database connection details.
-
-#### 4. Run the application:
+### 4. Build từng service (nếu cần)
 
 ```bash
-  # Using Maven
-  mvn spring-boot:run
-  
-  # Using Gradle
-  gradle bootRun
+# Dùng Maven
+mvn clean install
+
+# Chạy service
+mvn spring-boot:run
 ```
 
-## Demo
-![1715441188385](https://github.com/user-attachments/assets/ea07616a-5404-4ccd-bab0-b472b67a061a)
+### 5. Cấu hình database
 
-## Technologies Used
+Cập nhật thông tin kết nối database trong file `application.yml` của từng service tương ứng.
 
-- `Java`: The primary programming language.
-- `Spring Boot`: Framework for building Java-based enterprise applications.
-- `Maven/Gradle`: Build tools for managing dependencies and building the project.
-- `Database`: Choose and specify the database system used (e.g., MySQL, PostgreSQL).
-- `Other Dependencies`: List any additional dependencies or libraries used.
+---
 
-## API Documentation
+## 📸 Demo
 
-Document the API endpoints and their functionalities. You can use tools like `Swagger` for
-automated `API documentation`.
+![Demo](https://github.com/user-attachments/assets/ea07616a-5404-4ccd-bab0-b472b67a061a)
 
-## Star History
+---
 
-<a href="https://star-history.com/#hoangtien2k3/ecommerce-microservices&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=hoangtien2k3/ecommerce-microservices&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=hoangtien2k3/ecommerce-microservices&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=hoangtien2k3/ecommerce-microservices&type=Date" />
- </picture>
-</a>
+## 📚 Tài Liệu API
 
-## Contributing
+Sau khi khởi động hệ thống, truy cập Swagger UI để xem tài liệu API:
 
-If you would like to contribute to the development of this project, please follow our contribution guidelines.
+```
+http://localhost:<port>/swagger-ui.html
+```
 
-![Alt](https://repobeats.axiom.co/api/embed/1897bc523b54b43aefb19c65195f32377f8aab85.svg "Repobeats analytics image")
+Hoặc xem tài liệu tổng hợp qua API Gateway tại cổng đã cấu hình trong `docker-compose.yml`.
 
-## Stargazers
+---
 
-[![Stargazers repo roster for @hoangtien2k3/ecommerce-microservices](http://reporoster.com/stars/dark/hoangtien2k3/ecommerce-microservices)](https://github.com/hoangtien2k3/ecommerce-microservices/stargazers)
+## 🤝 Đóng Góp
 
-## Forkers
+Mọi đóng góp đều được chào đón! Nếu bạn muốn đóng góp vào dự án:
 
-[![Forkers repo roster for @hoangtien2k3/ecommerce-microservices](http://reporoster.com/forks/dark/hoangtien2k3/ecommerce-microservices)](https://github.com/hoangtien2k3/ecommerce-microservices/network/members)
+1. Fork repository này
+2. Tạo branch mới: `git checkout -b feature/ten-tinh-nang`
+3. Commit thay đổi: `git commit -m "Thêm tính năng XYZ"`
+4. Push lên branch: `git push origin feature/ten-tinh-nang`
+5. Tạo Pull Request
 
-## Contributors ✨
+---
 
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tr>
-    <td align="center"><a href="https://www.linkedin.com/in/hoangtien2k3/"><img src="https://avatars.githubusercontent.com/u/122768076?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Hoàng Anh Tiến</b></sub></a><br /><a href="https://github.com/hoangtien2k3/news-app/commits?author=hoangtien2k3" title="Code">💻</a> <a href="#maintenance-hoangtien2k3" title="Maintenance">🚧</a> <a href="#ideas-hoangtien2k3" title="Ideas, Planning, & Feedback">🤔</a> <a href="#design-hoangtien2k3" title="Design">🎨</a> <a href="https://github.com/hoangtien2k3/news-app/issues?q=author%hoangtien2k3" title="Bug reports">🐛</a></td>
-     <td align="center"><a href="https://github.com/hoangchungk53qx1"><img src="https://avatars.githubusercontent.com/u/52132635?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Hoàng Anh Chung</b></sub></a><br /><a href="https://github.com/hoangtien2k3/news-app/commits?author=hoangtien2k3" title="Code">🤔</a> <a href="#design-hoangtien2k3" title="Design">🎨</a> <a href="https://github.com/hoangtien2k3/news-app/issues?q=author%hoangtien2k3" title="Bug reports">🐛</a></td>
-  </tr>
+## 📄 Giấy Phép
 
-</table>
+Dự án này được cấp phép theo [`MIT License`](LICENSE).
 
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-# Sponsors
-
-Become a sponsor and get your logo in our README on Github with a link to your site. [[Become a sponsor](https://opencollective.com/ecommerce-microservices#sponsor)]
-
-<a href="https://opencollective.com/ecommerce-microservices/sponsor/0/website" target="_blank"><img src="https://opencollective.com/ecommerce-microservices/sponsor/0/avatar.svg"></a>
-<a href="https://opencollective.com/ecommerce-microservices/sponsor/1/website" target="_blank"><img src="https://opencollective.com/ecommerce-microservices/sponsor/1/avatar.svg"></a>
-<a href="https://opencollective.com/ecommerce-microservices/sponsor/2/website" target="_blank"><img src="https://opencollective.com/ecommerce-microservices/sponsor/2/avatar.svg"></a>
-<a href="https://opencollective.com/ecommerce-microservices/sponsor/3/website" target="_blank"><img src="https://opencollective.com/ecommerce-microservices/sponsor/3/avatar.svg"></a>
-<a href="https://opencollective.com/ecommerce-microservices/sponsor/4/website" target="_blank"><img src="https://opencollective.com/ecommerce-microservices/sponsor/4/avatar.svg"></a>
-
-## License
-
-This project is licensed under the [`MIT License`](LICENSE).
-
-```text
+```
 MIT License
-Copyright (c) 2024 Hoàng Anh Tiến
+Copyright (c) 2024
 ```
